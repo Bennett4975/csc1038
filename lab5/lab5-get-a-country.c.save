@@ -1,0 +1,28 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct Country Country;
+
+void printcountry(Country country)
+{
+    printf("%s\n%s\n%.2f
+
+struct Country
+{
+    char name[30];
+    char capital[30];
+    float population;
+    int size;
+};
+
+int main(int argc, char *argv[])
+{
+    Country country[0];
+    strcpy(country[0].name, argv[1]);
+    strcpy(country[0].capital, argv[2]);
+    country[0].population = atof(argv[3]);
+    country[0].size = atoi(argv[4]);
+
+    return 0;
+}

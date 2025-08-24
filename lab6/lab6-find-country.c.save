@@ -1,0 +1,40 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct Country Country;
+typedef struct Countries Countries;
+
+struct Countries
+{
+    
+
+struct Country
+{
+    char name[30];
+    char capital[30];
+    float population;
+    int size;
+};
+
+void printcountry(Country country)
+{
+    printf("%s\t\t\t", country.name);
+    printf("%s\t\t\t", country.capital);
+    printf("%i km2\t\t\t%.2f\n", country.size, country.population);
+}
+
+int main(int argc, char *argv[])
+{
+    Country country[(argc / 4)];
+    int j = 0;
+    for (unsigned int i = 1; i < argc; i+= 4)
+    {
+        strcpy(country[j].name, argv[i]);
+        strcpy(country[j].capital, argv[i + 1]);
+        country[j].population = atof(argv[i + 2]);
+        country[j].size = atoi(argv[i + 3]);
+        j++;
+    }
+    return 0;
+}

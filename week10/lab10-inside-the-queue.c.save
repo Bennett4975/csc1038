@@ -1,0 +1,58 @@
+/*
+lab10-inside-the-queue
+author: william
+*/
+
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Node Node;
+
+struct Node
+{
+    int val;
+    Node *next;
+    Node *prev;
+};
+
+Node *getnumbers(int *num)
+{
+    int len = 10;
+    Node *first, *current = NULL;
+    first = (Node*)calloc(1, sizeof(Node));
+    current = first;
+    current->prev = NULL;
+    current->val = num[0];
+    for (unsigned int i = 1; i < len; i++)
+    {
+        current->next = (Node*)calloc(1, sizeof(Node));
+        current->next->prev = current;
+        current = current->next;
+        current->val = num[i];
+    }
+    current->next = NULL;
+    return first;
+}
+
+void printlist(Node *current)
+{
+    while(current)
+    {
+        printf("%i\n", current->val);
+        current = current->next;
+    }
+
+
+}
+
+void locatenque(
+
+int main(int argc, char *argv[])
+{
+    int numbers[] = {8, 7, 3, 4, 5, 6, 9, 2, 14, 12};
+    Node *start = NULL;
+    start = getnumbers(numbers);
+    printlist(start);
+
+    return 0;
+}
